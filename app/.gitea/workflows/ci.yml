@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: docker build --target ci
-        run: docker build --target ci -t "$CI_IMAGE" .
+        run: docker build -f ci-image/Dockerfile --target ci -t "$CI_IMAGE" .
 
   lint:
     name: Lint
@@ -30,9 +30,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Code style (Pint)
-        run: docker run --rm "$CI_IMAGE" vendor/bin/pint --test
+        run: docker run -f ci-image/Dockerfile --rm "$CI_IMAGE" vendor/bin/pint --test
       - name: Dependency vulnerabilities (composer audit)
-        run: docker run --rm "$CI_IMAGE" composer audit --locked
+        run: docker run -f ci-image/Dockerfile --rm "$CI_IMAGE" composer audit --locked
 
   analyse:
     name: Static analysis
